@@ -10,6 +10,7 @@ use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use App\Models\Transaction;
 
 class TransactionsTable
 {
@@ -17,27 +18,28 @@ class TransactionsTable
     {
         return $table
             ->columns([
+                ImageColumn::make('image'),
                 TextColumn::make('name')
+                    ->label('Transaksi')
+                    ->description(fn (Transaction $record): string => $record->category->name)
                     ->searchable(),
                 IconColumn::make('category.is_expense')
-                    ->label('Expense')
+                    ->label('Tipe')
                     ->boolean()
-                    ->trueIcon('heroicon-o-arrow-up-circle')
+                    ->trueIcon('heroicon-o-arrow-up-circle')                    
                     ->falseIcon('heroicon-o-arrow-down-circle')
                     ->trueColor('danger')
                     ->falseColor('success')
                     ->alignCenter(),   
-                TextColumn::make('category.name')
-                    ->sortable(),
                 TextColumn::make('date')
                     ->date()
                     ->sortable(),
                 TextColumn::make('amount')
                     ->numeric()
+                    ->money('IDR')
                     ->sortable(),
                 TextColumn::make('note')
                     ->searchable(),
-                ImageColumn::make('image'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
